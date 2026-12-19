@@ -2,15 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
+import { LiquidSilkCanvas } from "@/components/ui/LiquidSilkCanvas";
 import { useVedachal } from "@/context/VedachalContext";
-
-const LiquidSilkCanvas = dynamic(
-  () =>
-    import("@/components/ui/LiquidSilkCanvas").then(
-      (mod) => mod.LiquidSilkCanvas
-    ),
-  { ssr: false }
-);
 
 const ReservationModal = dynamic(
   () =>
