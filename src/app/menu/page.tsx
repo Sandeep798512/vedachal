@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bookmark, Search, Sparkles, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useVedachal } from "@/context/VedachalContext";
 import {
   MENU_ITEMS,
@@ -29,10 +29,16 @@ const DIETARY_FILTERS: ("All" | DietaryTag)[] = [
 ];
 
 export default function MenuPage() {
-  const { shortlistIds, toggleShortlist, clearShortlist, openReservation } =
-    useVedachal();
+  const {
+    shortlistIds,
+    shortlistSet,
+    toggleShortlist,
+    clearShortlist,
+    openReservation,
+  } = useVedachal();
 
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [category, setCategory] = useState<MenuCategory>("All");
   const [dietary, setDietary] = useState<"All" | DietaryTag>("All");
   const [activeDish, setActiveDish] = useState<MenuItem | null>(null);
@@ -55,7 +61,7 @@ export default function MenuPage() {
   );
 
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return MENU_ITEMS.filter((item) => {
       if (category !== "All" && item.category !== category) return false;
       if (dietary !== "All" && !item.dietary.includes(dietary)) return false;
@@ -67,11 +73,11 @@ export default function MenuPage() {
         item.code.toLowerCase().includes(q)
       );
     });
-  }, [query, category, dietary]);
+  }, [deferredQuery, category, dietary]);
 
   const shortlistedItems = useMemo(
-    () => MENU_ITEMS.filter((item) => shortlistIds.includes(item.id)),
-    [shortlistIds]
+    () => MENU_ITEMS.filter((item) => shortlistSet.has(item.id)),
+    [shortlistSet]
   );
 
   return (
@@ -181,6 +187,8 @@ export default function MenuPage() {
                 src={featuredDish.image}
                 alt={featuredDish.title}
                 fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
               <div className="absolute top-4 left-4 rounded-full border border-[#d4af37]/50 bg-black/75 px-3.5 py-1 text-[10px] tracking-[0.22em] uppercase text-[#f1d98a] backdrop-blur-sm">
@@ -214,19 +222,19 @@ export default function MenuPage() {
                     type="button"
                     onClick={() => toggleShortlist(featuredDish.id)}
                     className={`flex items-center gap-2 rounded-full border px-5 py-2 text-xs tracking-[0.18em] uppercase transition ${
-                      shortlistIds.includes(featuredDish.id)
+                      shortlistSet.has(featuredDish.id)
                         ? "border-[#d4af37] bg-[#2b090f] text-[#f1d98a]"
                         : "border-[#d4af37]/35 text-[#f4ece1] hover:border-[#d4af37]"
                     }`}
                   >
                     <Bookmark
                       className={`h-3.5 w-3.5 ${
-                        shortlistIds.includes(featuredDish.id)
+                        shortlistSet.has(featuredDish.id)
                           ? "fill-[#d4af37] text-[#d4af37]"
                           : ""
                       }`}
                     />
-                    {shortlistIds.includes(featuredDish.id)
+                    {shortlistSet.has(featuredDish.id)
                       ? "In Tasting List"
                       : "Save to Tasting"}
                   </button>
@@ -264,11 +272,11 @@ export default function MenuPage() {
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => {
-              const saved = shortlistIds.includes(item.id);
+              const saved = shortlistSet.has(item.id);
               return (
                 <article
                   key={item.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#100a0b] transition duration-300 hover:border-[#d4af37]/65"
+                  className="cv-auto group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#100a0b] transition duration-300 hover:border-[#d4af37]/65"
                 >
                   <div>
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -276,6 +284,7 @@ export default function MenuPage() {
                         src={item.image}
                         alt={item.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#100a0b] via-transparent to-black/35" />
@@ -395,6 +404,7 @@ export default function MenuPage() {
                   src={activeDish.image}
                   alt={activeDish.title}
                   fill
+                  sizes="(max-width: 640px) 100vw, 336px"
                   className="object-cover"
                 />
               </div>
@@ -425,7 +435,7 @@ export default function MenuPage() {
                     onClick={() => toggleShortlist(activeDish.id)}
                     className="w-full rounded-full border border-[#d4af37]/45 py-2.5 text-xs tracking-[0.2em] uppercase text-[#f1d98a] hover:bg-[#2b090f]"
                   >
-                    {shortlistIds.includes(activeDish.id)
+                    {shortlistSet.has(activeDish.id)
                       ? "Remove from Tasting List"
                       : "+ Add to Tasting List"}
                   </button>
@@ -503,6 +513,7 @@ export default function MenuPage() {
                               src={item.image}
                               alt={item.title}
                               fill
+                              sizes="48px"
                               className="object-cover"
                             />
                           </div>

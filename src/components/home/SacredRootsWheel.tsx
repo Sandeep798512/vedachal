@@ -126,6 +126,7 @@ export function SacredRootsWheel() {
                     src={activeItem.image}
                     alt={activeItem.name}
                     fill
+                    sizes="(max-width: 768px) 100vw, 448px"
                     className="object-cover transition duration-700 hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b0607] via-transparent to-transparent" />

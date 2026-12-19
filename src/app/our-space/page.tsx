@@ -38,7 +38,7 @@ export default function OurSpacePage() {
           return (
             <div
               key={zone.number}
-              className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[#d4af37]/25 bg-[#0f090a] p-5 sm:p-8 lg:grid-cols-12 lg:gap-12"
+              className="cv-auto grid grid-cols-1 items-center gap-8 rounded-3xl border border-[#d4af37]/25 bg-[#0f090a] p-5 sm:p-8 lg:grid-cols-12 lg:gap-12"
             >
               <div
                 className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#d4af37]/20 lg:col-span-6 ${
@@ -49,6 +49,8 @@ export default function OurSpacePage() {
                   src={zone.image}
                   alt={zone.title}
                   fill
+                  priority={idx === 0}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
                 <div className="absolute top-4 left-4 rounded-full border border-[#d4af37]/50 bg-black/75 px-3.5 py-1 font-display text-xs tracking-[0.2em] text-[#f1d98a] backdrop-blur-sm">

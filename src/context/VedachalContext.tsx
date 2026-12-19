@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -23,6 +24,7 @@ interface VedachalContextValue {
   openWaitlist: () => void;
   closeWaitlist: () => void;
   shortlistIds: string[];
+  shortlistSet: Set<string>;
   toggleShortlist: (id: string) => void;
   clearShortlist: () => void;
 }
@@ -50,18 +52,17 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
           setShortlistIds(parsed);
         }
       }
-      const entered = window.sessionStorage.getItem("vedachal_entered");
-      if (entered === "1") {
+      if (window.sessionStorage.getItem("vedachal_entered") === "1") {
         setHasEntered(true);
       }
     } catch {
       // ignore storage errors
     }
 
-    // Preload real HTML5 audio element for reliable mobile & desktop playback
+    // Use preload="none" so initial page load is never delayed by background audio
     const audio = new Audio("/audio/vedachal-ambient.mp3");
     audio.loop = true;
-    audio.preload = "auto";
+    audio.preload = "none";
     audio.volume = 0.45;
     audioRef.current = audio;
 
@@ -81,16 +82,11 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
   const startAmbientSound = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    // Call play() synchronously inside user gesture for Android & iOS Safari compatibility
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
-        .then(() => {
-          setIsAudioPlaying(true);
-        })
-        .catch(() => {
-          setIsAudioPlaying(false);
-        });
+        .then(() => setIsAudioPlaying(true))
+        .catch(() => setIsAudioPlaying(false));
     } else {
       setIsAudioPlaying(true);
     }
@@ -161,26 +157,49 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const shortlistSet = useMemo(() => new Set(shortlistIds), [shortlistIds]);
+
+  const value = useMemo<VedachalContextValue>(
+    () => ({
+      hasEntered,
+      enterSite,
+      isAudioPlaying,
+      toggleAudio,
+      pauseAudio,
+      reservationOpen,
+      openReservation,
+      closeReservation,
+      presetExperience,
+      waitlistOpen,
+      openWaitlist,
+      closeWaitlist,
+      shortlistIds,
+      shortlistSet,
+      toggleShortlist,
+      clearShortlist,
+    }),
+    [
+      hasEntered,
+      enterSite,
+      isAudioPlaying,
+      toggleAudio,
+      pauseAudio,
+      reservationOpen,
+      openReservation,
+      closeReservation,
+      presetExperience,
+      waitlistOpen,
+      openWaitlist,
+      closeWaitlist,
+      shortlistIds,
+      shortlistSet,
+      toggleShortlist,
+      clearShortlist,
+    ]
+  );
+
   return (
-    <VedachalContext.Provider
-      value={{
-        hasEntered,
-        enterSite,
-        isAudioPlaying,
-        toggleAudio,
-        pauseAudio,
-        reservationOpen,
-        openReservation,
-        closeReservation,
-        presetExperience,
-        waitlistOpen,
-        openWaitlist,
-        closeWaitlist,
-        shortlistIds,
-        toggleShortlist,
-        clearShortlist,
-      }}
-    >
+    <VedachalContext.Provider value={value}>
       {children}
     </VedachalContext.Provider>
   );

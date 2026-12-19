@@ -17,9 +17,13 @@ export function VedachalMedallion3D() {
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(0, 0, 7.2);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
@@ -123,9 +127,14 @@ export function VedachalMedallion3D() {
     container.addEventListener("pointermove", handlePointerMove);
 
     let rafId = 0;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const elapsed = clock.getElapsedTime();
       medallionGroup.rotation.y +=
         (targetRotY + Math.sin(elapsed * 0.6) * 0.45 - medallionGroup.rotation.y) *
@@ -137,6 +146,17 @@ export function VedachalMedallion3D() {
       renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);
     };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && rafId === 0) {
+          animate();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
 
     animate();
 
@@ -152,7 +172,8 @@ export function VedachalMedallion3D() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
       container.removeEventListener("pointermove", handlePointerMove);
       renderer.dispose();

@@ -142,7 +142,7 @@ export function HeaderDock() {
 
       {/* Foundré-inspired 3-Element Floating Pill Dock (scrolled or subpages) */}
       <div
-        className={`fixed top-4 left-0 right-0 z-50 px-5 transition-all duration-500 sm:px-8 ${
+        className={`fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#070506]/95 via-[#070506]/60 to-transparent px-5 pt-4 pb-5 transition-all duration-500 sm:px-8 ${
           showFloatingDock
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-4 opacity-0"

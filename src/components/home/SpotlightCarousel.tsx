@@ -80,6 +80,7 @@ export function SpotlightCarousel() {
                   src={card.image}
                   alt={card.title}
                   fill
+                  sizes="(max-width: 640px) 290px, 340px"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090506] via-[#090506]/25 to-transparent" />
@@ -142,6 +143,7 @@ export function SpotlightCarousel() {
                   src={selected.image}
                   alt={selected.title}
                   fill
+                  sizes="(max-width: 640px) 100vw, 336px"
                   className="object-cover"
                 />
               </div>

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Cinzel, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ClientProvidersShell } from "@/components/layout/ClientProvidersShell";
 import { Footer } from "@/components/layout/Footer";
 import { HeaderDock } from "@/components/layout/HeaderDock";
-import { ReservationModal } from "@/components/layout/ReservationModal";
 import { SplashGate } from "@/components/layout/SplashGate";
-import { WaitlistModal } from "@/components/layout/WaitlistModal";
 import { VedachalProvider } from "@/context/VedachalContext";
 
 const cormorant = Cormorant_Garamond({
@@ -13,18 +12,21 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
+  display: "swap",
 });
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -45,12 +47,12 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-[#070506] text-[#f4ece1]">
         <VedachalProvider>
-          <SplashGate />
-          <HeaderDock />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <ReservationModal />
-          <WaitlistModal />
+          <ClientProvidersShell>
+            <SplashGate />
+            <HeaderDock />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </ClientProvidersShell>
         </VedachalProvider>
       </body>
     </html>

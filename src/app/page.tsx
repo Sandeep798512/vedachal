@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SacredRootsWheel } from "@/components/home/SacredRootsWheel";
 import { SpotlightCarousel } from "@/components/home/SpotlightCarousel";
 import { useVedachal } from "@/context/VedachalContext";
@@ -61,14 +61,37 @@ export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoMuted, setVideoMuted] = useState(true);
   const [videoPlaying, setVideoPlaying] = useState(true);
+  const userPausedRef = useRef(false);
+
+  // Play video only when visible in viewport to save mobile CPU & bandwidth
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !userPausedRef.current) {
+          void vid.play().catch(() => {});
+          setVideoPlaying(true);
+        } else if (!entry.isIntersecting && !vid.paused) {
+          vid.pause();
+          setVideoPlaying(false);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(vid);
+    return () => observer.disconnect();
+  }, []);
 
   const toggleVideoPlay = () => {
     const vid = videoRef.current;
     if (!vid) return;
     if (vid.paused) {
+      userPausedRef.current = false;
       void vid.play();
       setVideoPlaying(true);
     } else {
+      userPausedRef.current = true;
       vid.pause();
       setVideoPlaying(false);
     }
@@ -161,6 +184,7 @@ export default function HomePage() {
             alt="Vedachal carved sandstone fine dining hall"
             fill
             priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#070506] via-[#070506]/20 to-black/40 lg:bg-gradient-to-r lg:from-[#070506] lg:via-transparent lg:to-transparent" />
@@ -235,11 +259,10 @@ export default function HomePage() {
               ref={videoRef}
               src="/videos/vedachal-story.mp4"
               poster="/images/gwalior-fort.jpg"
-              autoPlay
               loop
               muted={videoMuted}
               playsInline
-              preload="auto"
+              preload="metadata"
               className="block aspect-video w-full bg-black object-contain"
             />
             <div className="absolute bottom-4 right-4 flex items-center gap-2">
@@ -345,6 +368,7 @@ export default function HomePage() {
                 src="/images/wall-mural.jpg"
                 alt="Hand-carved sandstone Vedic wall mural"
                 fill
+                sizes="(max-width: 768px) 100vw, 448px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090506]/90 via-transparent to-transparent" />
@@ -371,6 +395,7 @@ export default function HomePage() {
           src="/images/gwalior-fort.jpg"
           alt="Twilight view toward Gwalior Fort through carved sandstone arches"
           fill
+          sizes="100vw"
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#070506]/95 via-[#18060a]/80 to-[#070506]/85" />

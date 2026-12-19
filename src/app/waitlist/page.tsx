@@ -44,6 +44,8 @@ export default function WaitlistPage() {
           src="/images/gwalior-fort.jpg"
           alt="Gwalior Fort twilight"
           fill
+          priority
+          sizes="100vw"
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070506] via-[#070506]/70 to-[#070506]" />

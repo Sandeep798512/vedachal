@@ -1,14 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
 import { useVedachal } from "@/context/VedachalContext";
 
 export function SplashGate() {
+  const pathname = usePathname();
   const { hasEntered, enterSite } = useVedachal();
   const [preferAudio, setPreferAudio] = useState(true);
+
+  // Only show the welcome gate on the homepage so subpage deep-links load instantaneously
+  if (pathname !== "/") return null;
 
   return (
     <AnimatePresence>
