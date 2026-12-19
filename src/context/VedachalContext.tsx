@@ -14,6 +14,7 @@ interface VedachalContextValue {
   enterSite: (withAudio?: boolean) => void;
   isAudioPlaying: boolean;
   toggleAudio: () => void;
+  pauseAudio: () => void;
   reservationOpen: boolean;
   openReservation: (presetExperience?: string) => void;
   closeReservation: () => void;
@@ -38,8 +39,7 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [shortlistIds, setShortlistIds] = useState<string[]>([]);
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     try {
@@ -57,77 +57,62 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage errors
     }
+
+    // Preload real HTML5 audio element for reliable mobile & desktop playback
+    const audio = new Audio("/audio/vedachal-ambient.mp3");
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = 0.45;
+    audioRef.current = audio;
+
+    const handlePlay = () => setIsAudioPlaying(true);
+    const handlePause = () => setIsAudioPlaying(false);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+
+    return () => {
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+      audio.pause();
+      audioRef.current = null;
+    };
   }, []);
 
-  // Gentle serene ambient drone synthesized cleanly via Web Audio API (no external mp3 dependency)
   const startAmbientSound = useCallback(() => {
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AudioCtx) return;
-
-      if (!audioCtxRef.current) {
-        const ctx = new AudioCtx();
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(420, ctx.currentTime);
-
-        // Warm tanpura-inspired fifth & octave harmonic chord (D3, A3, D4)
-        const freqs = [146.83, 220.0, 293.66];
-        freqs.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const oscGain = ctx.createGain();
-          osc.type = idx === 1 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          oscGain.gain.setValueAtTime(idx === 0 ? 0.12 : 0.06, ctx.currentTime);
-          osc.connect(oscGain);
-          oscGain.connect(filter);
-          osc.start();
+    const audio = audioRef.current;
+    if (!audio) return;
+    // Call play() synchronously inside user gesture for Android & iOS Safari compatibility
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsAudioPlaying(true);
+        })
+        .catch(() => {
+          setIsAudioPlaying(false);
         });
-
-        filter.connect(master);
-        master.connect(ctx.destination);
-        audioCtxRef.current = ctx;
-        masterGainRef.current = master;
-      }
-
-      const ctx = audioCtxRef.current;
-      const master = masterGainRef.current;
-      if (ctx.state === "suspended") {
-        void ctx.resume();
-      }
-      if (master) {
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 1.2);
-      }
+    } else {
       setIsAudioPlaying(true);
-    } catch {
-      setIsAudioPlaying(false);
     }
   }, []);
 
-  const stopAmbientSound = useCallback(() => {
-    const ctx = audioCtxRef.current;
-    const master = masterGainRef.current;
-    if (ctx && master) {
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+  const pauseAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
     }
     setIsAudioPlaying(false);
   }, []);
 
   const toggleAudio = useCallback(() => {
-    if (isAudioPlaying) {
-      stopAmbientSound();
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      pauseAudio();
     } else {
       startAmbientSound();
     }
-  }, [isAudioPlaying, startAmbientSound, stopAmbientSound]);
+  }, [pauseAudio, startAmbientSound]);
 
   const enterSite = useCallback(
     (withAudio = true) => {
@@ -183,6 +168,7 @@ export function VedachalProvider({ children }: { children: React.ReactNode }) {
         enterSite,
         isAudioPlaying,
         toggleAudio,
+        pauseAudio,
         reservationOpen,
         openReservation,
         closeReservation,

@@ -57,7 +57,7 @@ const MARQUEE_ROUTES = [
 ];
 
 export default function HomePage() {
-  const { openReservation, openWaitlist } = useVedachal();
+  const { openReservation, openWaitlist, pauseAudio } = useVedachal();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoMuted, setVideoMuted] = useState(true);
   const [videoPlaying, setVideoPlaying] = useState(true);
@@ -79,6 +79,9 @@ export default function HomePage() {
     if (!vid) return;
     vid.muted = !vid.muted;
     setVideoMuted(vid.muted);
+    if (!vid.muted) {
+      pauseAudio();
+    }
   };
 
   return (
@@ -231,11 +234,13 @@ export default function HomePage() {
             <video
               ref={videoRef}
               src="/videos/vedachal-story.mp4"
+              poster="/images/gwalior-fort.jpg"
               autoPlay
               loop
               muted={videoMuted}
               playsInline
-              className="aspect-video w-full object-cover"
+              preload="auto"
+              className="block aspect-video w-full bg-black object-contain"
             />
             <div className="absolute bottom-4 right-4 flex items-center gap-2">
               <button
