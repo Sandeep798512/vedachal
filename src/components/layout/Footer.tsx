@@ -41,7 +41,7 @@ export function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-full border border-[#d4af37]/25 px-4 py-1.5 text-xs tracking-[0.14em] uppercase text-[#d8cbb8] transition hover:border-[#d4af37] hover:text-[#f1d98a]"
+                  className="btn-apple-glass rounded-full border border-[#d4af37]/25 px-4 py-1.5 text-xs tracking-[0.14em] uppercase text-[#d8cbb8] transition hover:border-[#d4af37] hover:text-[#f1d98a]"
                 >
                   {link.label}
                 </Link>

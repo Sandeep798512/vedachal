@@ -100,7 +100,7 @@ export function SacredRootsWheel() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/menu"
-                className="rounded-full border border-[#d4af37]/60 bg-[#2b090f] px-6 py-2.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#f1d98a] transition hover:border-[#f1d98a] hover:bg-[#3d0e17]"
+                className="btn-apple-glass rounded-full border border-[#d4af37]/60 bg-[#2b090f] px-6 py-2.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#f1d98a] transition hover:border-[#f1d98a] hover:bg-[#3d0e17]"
               >
                 [ Explore Full Menu ]
               </Link>

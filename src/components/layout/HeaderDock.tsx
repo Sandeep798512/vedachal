@@ -205,7 +205,7 @@ export function HeaderDock() {
         </button>
         <Link
           href="/menu"
-          className="rounded-full border border-[#d4af37]/30 bg-black/50 px-4 py-2.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#f4ece1]"
+          className="btn-apple-glass rounded-full border border-[#d4af37]/30 bg-black/50 px-4 py-2.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#f4ece1]"
         >
           Menu {shortlistIds.length > 0 ? `(${shortlistIds.length})` : ""}
         </Link>

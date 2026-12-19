@@ -178,7 +178,7 @@ export function SpotlightCarousel() {
               key={`${card.id}-${idx}`}
               type="button"
               onClick={() => setSelected(card)}
-              className="group relative w-[290px] shrink-0 overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#110b0d] text-left transition duration-300 hover:border-[#d4af37]/70 sm:w-[340px]"
+              className="card-button group relative w-[290px] shrink-0 overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#110b0d] text-left transition duration-300 hover:border-[#d4af37]/70 sm:w-[340px]"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -204,7 +204,7 @@ export function SpotlightCarousel() {
                 <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#a89985]">
                   {card.caption}
                 </p>
-                <span className="mt-4 inline-block text-[10px] tracking-[0.22em] uppercase text-[#d4af37]">
+                <span className="btn-apple-glass mt-4 inline-block rounded-full border border-[#d4af37]/40 bg-[#1a0a0d]/80 px-3.5 py-1.5 text-[10px] tracking-[0.22em] uppercase text-[#f1d98a]">
                   [ Read Study ]
                 </span>
               </div>

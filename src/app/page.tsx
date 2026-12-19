@@ -199,7 +199,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/our-space"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d4af37]/50 text-[#f1d98a] transition hover:bg-[#2b090f]"
+              className="btn-apple-glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d4af37]/50 text-[#f1d98a] transition hover:bg-[#2b090f]"
               aria-label="Explore Our Space"
             >
               <ArrowUpRight className="h-4 w-4" />
@@ -348,7 +348,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/menu"
-              className="rounded-full border border-[#d4af37]/45 px-5 py-2 text-[11px] tracking-[0.2em] uppercase text-[#f1d98a] transition hover:border-[#f1d98a] hover:bg-[#2b090f]"
+              className="btn-apple-glass rounded-full border border-[#d4af37]/45 px-5 py-2 text-[11px] tracking-[0.2em] uppercase text-[#f1d98a] transition hover:border-[#f1d98a] hover:bg-[#2b090f]"
             >
               [ View Menu Dossier ]
             </Link>
@@ -421,13 +421,13 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3.5">
             <Link
               href="/waitlist"
-              className="rounded-full border border-[#d4af37] bg-[#2b090f] px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#f1d98a] shadow-[0_0_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
+              className="btn-apple-glass rounded-full border border-[#d4af37] bg-[#2b090f] px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#f1d98a] shadow-[0_0_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
             >
               [ Join VIP Waitlist ]
             </Link>
             <Link
               href="/franchise"
-              className="rounded-full border border-[#d4af37]/45 bg-black/60 px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#f4ece1] backdrop-blur-md transition hover:border-[#d4af37] hover:text-[#f1d98a]"
+              className="btn-apple-glass rounded-full border border-[#d4af37]/45 bg-black/60 px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#f4ece1] backdrop-blur-md transition hover:border-[#d4af37] hover:text-[#f1d98a]"
             >
               Franchise Enquiry
             </Link>

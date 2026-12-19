@@ -90,7 +90,7 @@ export default function OurSpacePage() {
                   </button>
                   <Link
                     href="/menu"
-                    className="rounded-full border border-[#d4af37]/35 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-[#f4ece1] transition hover:border-[#d4af37]"
+                    className="btn-apple-glass rounded-full border border-[#d4af37]/35 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-[#f4ece1] transition hover:border-[#d4af37]"
                   >
                     Explore Menu
                   </Link>
