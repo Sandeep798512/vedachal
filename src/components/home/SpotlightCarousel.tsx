@@ -24,7 +24,6 @@ export function SpotlightCarousel() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected]);
 
-  // Continuous smooth right-to-left auto-scroll that stays 100% touch/swipe friendly
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
@@ -37,7 +36,6 @@ export function SpotlightCarousel() {
     let rafId = 0;
     let isVisible = true;
     let lastTime = performance.now();
-    // Smooth luxury drift (~36px/sec)
     const speedPxPerSec = 36;
 
     const step = (now: number) => {
@@ -127,15 +125,15 @@ export function SpotlightCarousel() {
   };
 
   return (
-    <section className="relative border-t border-[#d4af37]/15 bg-[#070506] py-20 sm:py-28">
+    <section className="relative border-t border-black/10 bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#d4af37]">
+            <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
               V — Culinary Spotlight
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-light text-[#f4ece1] sm:text-6xl">
+            <h2 className="mt-2 font-serif text-4xl font-light text-black sm:text-6xl">
               INSIDE THE{" "}
               <span className="font-display text-gold-gradient">SANCTUARY.</span>
             </h2>
@@ -146,7 +144,7 @@ export function SpotlightCarousel() {
               type="button"
               onClick={() => scrollRail("prev")}
               aria-label="Previous spotlight card"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/35 bg-[#120b0d] text-[#f1d98a] transition hover:border-[#d4af37] hover:bg-[#2b090f]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black transition hover:border-black hover:bg-[#f3e5d8]"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -154,7 +152,7 @@ export function SpotlightCarousel() {
               type="button"
               onClick={() => scrollRail("next")}
               aria-label="Next spotlight card"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/35 bg-[#120b0d] text-[#f1d98a] transition hover:border-[#d4af37] hover:bg-[#2b090f]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black transition hover:border-black hover:bg-[#f3e5d8]"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -178,7 +176,7 @@ export function SpotlightCarousel() {
               key={`${card.id}-${idx}`}
               type="button"
               onClick={() => setSelected(card)}
-              className="card-button group relative w-[290px] shrink-0 overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#110b0d] text-left transition duration-300 hover:border-[#d4af37]/70 sm:w-[340px]"
+              className="card-button group relative w-[290px] shrink-0 overflow-hidden rounded-3xl border border-black/12 bg-[#f7f5f1] text-left transition duration-300 hover:border-[#6e4a29] sm:w-[340px]"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -188,23 +186,23 @@ export function SpotlightCarousel() {
                   sizes="(max-width: 640px) 290px, 340px"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090506] via-[#090506]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] tracking-[0.22em] uppercase">
-                  <span className="rounded-full border border-[#d4af37]/40 bg-black/65 px-3 py-1 text-[#f1d98a] backdrop-blur-sm">
+                  <span className="rounded-full border border-white/35 bg-white/90 px-3 py-1 font-medium text-black backdrop-blur-sm">
                     {card.tag}
                   </span>
-                  <span className="text-[#d8cbb8]">{card.fig}</span>
+                  <span className="text-white">{card.fig}</span>
                 </div>
               </div>
 
               <div className="p-5">
-                <h3 className="font-serif text-xl font-light text-[#f4ece1] transition group-hover:text-[#f1d98a]">
+                <h3 className="font-serif text-xl font-normal text-black transition group-hover:text-[#6e4a29]">
                   {card.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#a89985]">
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5c554c]">
                   {card.caption}
                 </p>
-                <span className="btn-apple-glass mt-4 inline-block rounded-full border border-[#d4af37]/40 bg-[#1a0a0d]/80 px-3.5 py-1.5 text-[10px] tracking-[0.22em] uppercase text-[#f1d98a]">
+                <span className="btn-apple-glass mt-4 inline-block rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-[10px] tracking-[0.22em] uppercase text-[#6e4a29]">
                   [ Read Study ]
                 </span>
               </div>
@@ -213,7 +211,7 @@ export function SpotlightCarousel() {
         </div>
       </div>
 
-      {/* Lightbox Study Modal */}
+      {/* Foundré-inspired Lightweight White Study Lightbox Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -222,7 +220,7 @@ export function SpotlightCarousel() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-4 backdrop-blur-lg"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/55 p-4 backdrop-blur-md"
           >
             <motion.div
               role="dialog"
@@ -232,13 +230,13 @@ export function SpotlightCarousel() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative grid max-h-[90vh] w-full max-w-2xl grid-cols-1 overflow-y-auto rounded-3xl border border-[#d4af37]/40 bg-[#0e0809] text-[#f4ece1] shadow-2xl sm:grid-cols-2"
+              className="relative grid max-h-[90vh] w-full max-w-2xl grid-cols-1 overflow-y-auto rounded-3xl border border-black/15 bg-white text-black shadow-2xl sm:grid-cols-2"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close study modal"
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#d4af37]/35 bg-black/70 text-[#f1d98a] hover:border-[#d4af37]"
+                className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-white/95 text-black hover:border-black"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -255,23 +253,23 @@ export function SpotlightCarousel() {
 
               <div className="flex flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <div className="flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase text-[#d4af37]">
+                  <div className="flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase text-[#6e4a29]">
                     <span>{selected.fig}</span>
                     <span>•</span>
                     <span>{selected.tag}</span>
                   </div>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-[#f4ece1]">
+                  <h3 className="mt-3 font-serif text-3xl font-light text-black">
                     {selected.title}
                   </h3>
-                  <p className="mt-3 text-sm italic text-[#e3c36e]">
+                  <p className="mt-3 text-sm italic text-[#6e4a29]">
                     {selected.caption}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#b3a490]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#4a453e]">
                     {selected.detail}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#d4af37]/15 pt-4 text-[11px] tracking-[0.2em] uppercase text-[#8d7d6a]">
+                <div className="mt-6 border-t border-black/10 pt-4 text-[11px] tracking-[0.2em] uppercase text-[#766e64]">
                   Vedachal Editorial Archive • Gwalior
                 </div>
               </div>

@@ -27,34 +27,34 @@ export function VedachalMedallion3D() {
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
-    // Lighting — warm gold highlights + deep maroon rim light
-    const ambientLight = new THREE.AmbientLight(0xfff1d0, 0.9);
+    // Lighting tuned for Foundré's warm light-stone canvas
+    const ambientLight = new THREE.AmbientLight(0xfff5e4, 1.35);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf6d379, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xffe19c, 2.5);
     keyLight.position.set(4, 5, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x7c1626, 4.5, 18);
+    const rimLight = new THREE.PointLight(0x6e4a29, 3.2, 18);
     rimLight.position.set(-4, -3, 3);
     scene.add(rimLight);
 
-    const topSpot = new THREE.PointLight(0xffe7a8, 2.0, 16);
+    const topSpot = new THREE.PointLight(0xffffff, 2.0, 16);
     topSpot.position.set(0, 5, 2);
     scene.add(topSpot);
 
     const medallionGroup = new THREE.Group();
 
     const goldMaterial = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      metalness: 0.88,
-      roughness: 0.22,
+      color: 0xc29338,
+      metalness: 0.85,
+      roughness: 0.24,
     });
 
     const darkObsidianMaterial = new THREE.MeshStandardMaterial({
-      color: 0x160a0d,
-      metalness: 0.55,
-      roughness: 0.35,
+      color: 0x261a11,
+      metalness: 0.45,
+      roughness: 0.4,
     });
 
     // Outer Hexagonal Royal Crest Ring

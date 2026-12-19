@@ -73,7 +73,7 @@ export function LazyAutoVideo({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#d4af37]/25 bg-black">
+    <div className="relative overflow-hidden rounded-2xl border border-black/12 bg-black">
       <video
         ref={videoRef}
         src={src}
@@ -96,7 +96,7 @@ export function LazyAutoVideo({
           type="button"
           onClick={togglePlay}
           aria-label={playing ? "Pause video" : "Play video"}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/75 text-[#f1d98a] backdrop-blur-md transition hover:border-[#f1d98a]"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/90 text-black backdrop-blur-md transition hover:bg-[#f3e5d8]"
         >
           {playing ? (
             <Pause className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export function LazyAutoVideo({
           type="button"
           onClick={toggleMute}
           aria-label={muted ? "Unmute video" : "Mute video"}
-          className="flex items-center gap-1.5 rounded-full border border-[#d4af37]/50 bg-black/75 px-3.5 py-2 text-[10px] tracking-[0.18em] uppercase text-[#f1d98a] backdrop-blur-md transition hover:border-[#f1d98a]"
+          className="flex items-center gap-1.5 rounded-full border border-white/30 bg-white/90 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] uppercase text-black backdrop-blur-md transition hover:bg-[#f3e5d8]"
         >
           {muted ? (
             <>

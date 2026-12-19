@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${cinzel.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#070506] text-[#f4ece1]">
+      <body className="flex min-h-full flex-col bg-white text-black">
         <VedachalProvider>
           <ClientProvidersShell>
             <SplashGate />
