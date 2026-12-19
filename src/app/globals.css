@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #070506;
+  --bg-obsidian-soft: #110b0d;
+  --bg-maroon: #2b090f;
+  --bg-maroon-deep: #1a0509;
+  --gold-primary: #d4af37;
+  --gold-light: #edd283;
+  --gold-muted: #987a36;
+  --ivory: #f4ece1;
+  --ivory-muted: #b3a490;
+  --border-gold: rgba(212, 175, 55, 0.24);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--ivory);
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-cinzel);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+  selection-background-color: rgba(212, 175, 55, 0.3);
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.32);
+  color: #f9f2e7;
+}
+
+/* Custom Gold Shimmer Text */
+.text-gold-gradient {
+  background: linear-gradient(
+    125deg,
+    #b68d3a 0%,
+    #f1d98a 38%,
+    #d4af37 64%,
+    #9f782d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-gold-subtle {
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.bg-royal-radial {
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(68, 13, 22, 0.65) 0%,
+    rgba(19, 6, 9, 0.85) 45%,
+    #070506 100%
+  );
+}
+
+.bg-maroon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(95, 18, 30, 0.42) 0%,
+    rgba(7, 5, 6, 0) 70%
+  );
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite reverse;
+}
+
+.group:hover .animate-marquee-slow,
+.group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070506;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
 }
