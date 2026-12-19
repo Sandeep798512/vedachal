@@ -52,13 +52,13 @@ export function SacredRootsWheel() {
             <div
               role="listbox"
               aria-label="Vedachal Signature Pillars"
-              className="relative flex flex-col gap-2 border-l border-[#d4af37]/20 pl-5 sm:pl-8"
+              className="relative flex flex-col gap-1.5 overflow-hidden border-l border-[#d4af37]/20 pl-4 sm:gap-2 sm:pl-8"
             >
               {SACRED_ROOTS.map((item, idx) => {
                 const distance = idx - activeIndex;
                 const isActive = idx === activeIndex;
                 // Gentle arc horizontal shift mimicking Foundré's curved wheel
-                const curveOffset = Math.min(28, Math.abs(distance) * 7);
+                const curveOffset = Math.min(20, Math.abs(distance) * 5);
 
                 return (
                   <button
@@ -68,7 +68,7 @@ export function SacredRootsWheel() {
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
                     style={{ transform: `translateX(${curveOffset}px)` }}
-                    className={`group flex items-baseline justify-between py-1.5 text-left transition-all duration-300 ${
+                    className={`group flex items-baseline justify-between pr-5 py-1 text-left transition-all duration-300 sm:py-1.5 ${
                       isActive
                         ? "opacity-100"
                         : Math.abs(distance) <= 2
@@ -79,14 +79,14 @@ export function SacredRootsWheel() {
                     <span
                       className={`font-serif transition-all duration-300 ${
                         isActive
-                          ? "text-2xl font-normal text-[#f1d98a] sm:text-4xl"
-                          : "text-xl font-light text-[#d8cbb8] sm:text-2xl"
+                          ? "text-xl font-normal text-[#f1d98a] sm:text-3xl lg:text-4xl"
+                          : "text-base font-light text-[#d8cbb8] sm:text-xl lg:text-2xl"
                       }`}
                     >
                       {item.name}
                     </span>
                     <span
-                      className={`ml-4 text-[10px] tracking-[0.22em] uppercase transition ${
+                      className={`ml-3 shrink-0 text-[9px] tracking-[0.2em] uppercase transition sm:ml-4 sm:text-[10px] ${
                         isActive ? "text-[#d4af37]" : "text-[#7c6e5e]"
                       }`}
                     >

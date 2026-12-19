@@ -178,7 +178,7 @@ export default function HomePage() {
         </div>
 
         {/* Right Full-Bleed Sanctuary Visual */}
-        <div className="relative min-h-[460px] overflow-hidden lg:min-h-screen">
+        <div className="relative min-h-[380px] overflow-hidden sm:min-h-[480px] lg:min-h-screen">
           <Image
             src="/images/hero-sanctuary.jpg"
             alt="Vedachal carved sandstone fine dining hall"
@@ -219,15 +219,15 @@ export default function HomePage() {
             <Link
               key={band.href}
               href={band.href}
-              className={`group relative flex min-h-[160px] flex-col justify-center overflow-hidden bg-gradient-to-r ${band.bgClass} py-8 transition duration-500 hover:brightness-125 sm:min-h-[190px]`}
+              className={`group relative flex min-h-[118px] flex-col justify-center overflow-hidden bg-gradient-to-r ${band.bgClass} py-5 transition duration-500 hover:brightness-125 sm:min-h-[175px] sm:py-8`}
             >
-              <div className="animate-marquee-slow flex items-center gap-10 whitespace-nowrap">
+              <div className="animate-marquee-slow flex items-center gap-8 whitespace-nowrap sm:gap-10">
                 {[0, 1, 2, 3].map((dup) => (
                   <span
                     key={dup}
-                    className={`font-display text-3xl tracking-[0.14em] sm:text-5xl ${band.textClass}`}
+                    className={`font-display text-2xl tracking-[0.14em] sm:text-4xl lg:text-5xl ${band.textClass}`}
                   >
-                    {band.label} <span className="mx-4 text-[#d4af37]/50">✦</span>
+                    {band.label} <span className="mx-3 text-[#d4af37]/50 sm:mx-4">✦</span>
                   </span>
                 ))}
               </div>

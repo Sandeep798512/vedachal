@@ -61,14 +61,14 @@ export function HeaderDock() {
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8">
           {/* Left nav pills */}
-          <nav className="hidden items-center gap-1.5 lg:flex">
+          <nav className="hidden items-center gap-1 lg:flex xl:gap-1.5">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-[0.18em] transition ${
+                  className={`rounded-full px-2.5 py-1.5 text-[10px] font-medium tracking-[0.14em] transition xl:px-3.5 xl:text-[11px] xl:tracking-[0.18em] ${
                     active
                       ? "border border-[#d4af37]/70 bg-[#2b090f] text-[#f1d98a]"
                       : "border border-transparent text-[#d8cbb8] hover:border-[#d4af37]/30 hover:text-[#f1d98a]"
@@ -186,6 +186,29 @@ export function HeaderDock() {
             </span>
           </button>
         </div>
+      </div>
+
+      {/* Mobile Bottom Quick-Action Pill (only shown on mobile when scrolled) */}
+      <div
+        className={`fixed bottom-4 left-4 right-4 z-40 flex items-center justify-between gap-2 rounded-full border border-[#d4af37]/40 bg-[#0b0607]/92 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl transition-all duration-300 md:hidden ${
+          showFloatingDock
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-6 opacity-0"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => openReservation("Main Dining Hall")}
+          className="flex-1 rounded-full border border-[#d4af37]/60 bg-gradient-to-r from-[#3b0d14] to-[#24080d] py-2.5 text-[10px] font-medium tracking-[0.18em] uppercase text-[#f1d98a]"
+        >
+          [ Reserve Table ]
+        </button>
+        <Link
+          href="/menu"
+          className="rounded-full border border-[#d4af37]/30 bg-black/50 px-4 py-2.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#f4ece1]"
+        >
+          Menu {shortlistIds.length > 0 ? `(${shortlistIds.length})` : ""}
+        </Link>
       </div>
 
       {/* Full-Screen Blurred Luxury Menu Overlay */}

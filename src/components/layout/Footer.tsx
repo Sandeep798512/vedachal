@@ -7,7 +7,7 @@ export function Footer() {
   const { openReservation, openWaitlist } = useVedachal();
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#d4af37]/20 bg-[#050404] pt-20 pb-12 text-[#f4ece1]">
+    <footer className="relative overflow-hidden border-t border-[#d4af37]/20 bg-[#050404] pt-20 pb-24 text-[#f4ece1] md:pb-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#24080d]/30 to-transparent" />
 
       <div className="relative mx-auto max-w-[1440px] px-6 sm:px-10">
