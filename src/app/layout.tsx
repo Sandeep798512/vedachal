@@ -50,8 +50,10 @@ export default function RootLayout({
           <ClientProvidersShell>
             <SplashGate />
             <HeaderDock />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <main className="relative z-10 flex-1">{children}</main>
+            <div className="relative z-10">
+              <Footer />
+            </div>
           </ClientProvidersShell>
         </VedachalProvider>
       </body>

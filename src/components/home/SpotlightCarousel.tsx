@@ -125,7 +125,7 @@ export function SpotlightCarousel() {
   };
 
   return (
-    <section className="relative border-t border-black/10 bg-white py-20 sm:py-28">
+    <section className="relative border-t border-black/10 bg-transparent py-20 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">

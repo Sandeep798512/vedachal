@@ -81,9 +81,9 @@ export default function MenuPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-24 text-black">
+    <div className="min-h-screen bg-transparent pt-24 pb-24 text-black">
       {/* Page Hero */}
-      <section className="border-b border-black/10 bg-royal-radial px-6 py-12 sm:px-10 sm:py-16">
+      <section className="border-b border-black/10 bg-transparent px-6 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">

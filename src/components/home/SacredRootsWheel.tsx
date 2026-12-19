@@ -30,11 +30,11 @@ export function SacredRootsWheel() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-white lg:h-[260vh]"
+      className="relative bg-transparent lg:h-[260vh]"
       aria-label="Sacred Roots Wheel"
     >
       <div className="sticky top-0 flex min-h-screen items-center overflow-hidden border-y border-black/10 py-20 lg:py-0">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_50%,rgba(243,229,216,0.55),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_50%,rgba(243,229,216,0.28),transparent_60%)]" />
 
         <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Foundré-style Curved Scroll-Driven Option Wheel (#6e4a29 espresso highlight) */}

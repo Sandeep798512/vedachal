@@ -4,6 +4,14 @@ import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import { useVedachal } from "@/context/VedachalContext";
 
+const LiquidSilkCanvas = dynamic(
+  () =>
+    import("@/components/ui/LiquidSilkCanvas").then(
+      (mod) => mod.LiquidSilkCanvas
+    ),
+  { ssr: false }
+);
+
 const ReservationModal = dynamic(
   () =>
     import("@/components/layout/ReservationModal").then(
@@ -29,6 +37,7 @@ export function ClientProvidersShell({
 
   return (
     <MotionConfig reducedMotion="user">
+      <LiquidSilkCanvas />
       {children}
       {reservationOpen ? <ReservationModal /> : null}
       {waitlistOpen ? <WaitlistModal /> : null}

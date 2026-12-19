@@ -65,11 +65,11 @@ export default function HomePage() {
   const { openReservation, openWaitlist } = useVedachal();
 
   return (
-    <div className="bg-white text-black">
-      {/* 1. HERO SECTION (Exact Foundré 50/50 White Canvas + Editorial Photo Split) */}
+    <div className="bg-transparent text-black">
+      {/* 1. HERO SECTION (Exact Foundré 50/50 White Liquid Silk Canvas + Editorial Photo Split) */}
       <section className="relative grid min-h-screen grid-cols-1 lg:grid-cols-2">
-        {/* Left White Editorial Column */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-royal-radial px-6 pt-28 pb-12 sm:px-12 lg:px-16 lg:pt-36 lg:pb-16">
+        {/* Left Transparent Editorial Column showing Live WebGL Liquid Silk */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-transparent px-6 pt-28 pb-12 sm:px-12 lg:px-16 lg:pt-36 lg:pb-16">
           <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-[#f3e5d8]/75 blur-[100px]" />
 
           <div className="relative z-10">
@@ -241,8 +241,8 @@ export default function HomePage() {
 
       {/* 4. SECTION III — INTERACTIVE 3D SEAL + WALKTHROUGH VIDEO STUDY (Fig n°1) */}
       <section className="grid grid-cols-1 border-b border-black/10 lg:grid-cols-2">
-        {/* Left: Three.js 3D Royal Seal on Soft Stone Canvas */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-[#f4f0ea] px-6 py-16 sm:px-12">
+        {/* Left: Three.js 3D Royal Seal over Live Liquid Silk Canvas */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-transparent px-6 py-16 sm:px-12">
           <div className="flex items-center justify-between">
             <span className="text-[11px] tracking-[0.28em] uppercase text-[#6e4a29]">
               III — The Royal Seal (Interactive 3D)

@@ -59,9 +59,9 @@ export default function FranchisePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-28 pb-24 text-black">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 text-black">
       {/* Hero */}
-      <section className="border-b border-black/10 bg-royal-radial px-6 pb-16 sm:px-10">
+      <section className="border-b border-black/10 bg-transparent px-6 pb-16 sm:px-10">
         <div className="mx-auto max-w-[1440px]">
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
             Partnership &amp; Expansion • Franchisee Enquiry

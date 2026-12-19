@@ -37,9 +37,9 @@ export default function WaitlistPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-white pt-28 pb-24 text-black">
+    <div className="relative min-h-screen overflow-hidden bg-transparent pt-28 pb-24 text-black">
       {/* Subtle Gwalior Fort Twilight Watermark Backdrop */}
-      <div className="pointer-events-none absolute inset-0 opacity-15">
+      <div className="pointer-events-none absolute inset-0 opacity-12">
         <Image
           src="/images/gwalior-fort.jpg"
           alt="Gwalior Fort twilight"
@@ -48,7 +48,7 @@ export default function WaitlistPage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/75 to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/60" />
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 sm:px-10 lg:grid-cols-12">

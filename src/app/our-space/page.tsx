@@ -9,9 +9,9 @@ export default function OurSpacePage() {
   const { openReservation } = useVedachal();
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-24 text-black">
+    <div className="min-h-screen bg-transparent pt-24 pb-24 text-black">
       {/* Hero */}
-      <section className="border-b border-black/10 bg-royal-radial px-6 py-14 sm:px-10 sm:py-20">
+      <section className="border-b border-black/10 bg-transparent px-6 py-14 sm:px-10 sm:py-20">
         <div className="mx-auto max-w-[1440px]">
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
             Our Space • Gwalior Flagship
