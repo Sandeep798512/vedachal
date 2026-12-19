@@ -69,13 +69,13 @@ export function SplashGate() {
               </div>
             </div>
 
-            <h1 className="font-display text-3xl tracking-[0.24em] text-black sm:text-4xl">
-              VEDACHAL<sup className="ml-0.5 text-xs text-[#6e4a29]">™</sup>
+            <h1 className="font-crest text-3xl font-bold tracking-[0.24em] text-black sm:text-4xl">
+              VEDACHAL<sup className="ml-0.5 text-xs text-[#9a6b16]">™</sup>
             </h1>
-            <p className="mt-2 font-serif text-lg italic tracking-wide text-[#4a453e] sm:text-xl">
+            <p className="mt-2 font-serif text-xl italic tracking-wide text-black sm:text-2xl">
               &ldquo;A Culinary Journey Inspired by Our Roots&rdquo;
             </p>
-            <p className="mt-1.5 max-w-md text-[11px] tracking-[0.22em] uppercase text-[#6e4a29]">
+            <p className="mt-1.5 max-w-md text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9a6b16]">
               Vedic Heritage • Specialty Coffee • Molecular Mocktails
             </p>
 

@@ -68,10 +68,10 @@ export function HeaderDock() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] transition xl:px-3.5 xl:text-[11px] xl:tracking-[0.18em] ${
+                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] transition xl:px-4 xl:text-xs xl:tracking-[0.18em] ${
                     active
                       ? "bg-black text-white shadow-sm"
-                      : "text-black hover:text-[#6e4a29]"
+                      : "text-black hover:text-[#9f711b]"
                   }`}
                 >
                   {item.label}
@@ -98,10 +98,10 @@ export function HeaderDock() {
             href="/"
             className="flex flex-col items-center rounded-full bg-white/85 px-5 py-1.5 text-center leading-none backdrop-blur-md lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none"
           >
-            <span className="font-display text-lg tracking-[0.26em] text-black sm:text-xl">
-              VEDACHAL<sup className="ml-0.5 text-[9px] text-[#6e4a29]">™</sup>
+            <span className="font-crest text-xl font-bold tracking-[0.24em] text-black sm:text-2xl">
+              VEDACHAL<sup className="ml-0.5 text-[10px] text-[#b38222]">™</sup>
             </span>
-            <span className="mt-0.5 text-[8px] tracking-[0.34em] uppercase text-[#6e4a29]">
+            <span className="mt-0.5 text-[9px] font-semibold tracking-[0.34em] uppercase text-[#9f711b]">
               Gwalior
             </span>
           </Link>
@@ -172,8 +172,8 @@ export function HeaderDock() {
             href="/"
             className="btn-apple-glass rounded-full border border-black/15 bg-white/95 px-6 py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.12)] backdrop-blur-md transition hover:border-black/40"
           >
-            <span className="font-display text-sm tracking-[0.26em] text-black sm:text-base">
-              VEDACHAL<sup className="ml-0.5 text-[9px] text-[#6e4a29]">™</sup>
+            <span className="font-crest text-base font-bold tracking-[0.24em] text-black sm:text-lg">
+              VEDACHAL<sup className="ml-0.5 text-[9px] text-[#b38222]">™</sup>
             </span>
           </Link>
 

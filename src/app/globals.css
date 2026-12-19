@@ -17,7 +17,8 @@
   --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-primary);
   --font-serif: var(--font-cormorant);
-  --font-display: var(--font-cinzel);
+  --font-display: var(--font-montserrat);
+  --font-crest: var(--font-cinzel);
   --font-sans: var(--font-jakarta);
 }
 
@@ -39,18 +40,23 @@ body {
   color: #ffffff;
 }
 
-/* Foundré-inspired Warm Espresso & Bronze Editorial Accent */
+/* Rich Burnished Metallic Gold (stays distinctly golden on pure white) */
 .text-gold-gradient {
   background: linear-gradient(
     125deg,
-    #4c3119 0%,
-    #8c5e34 45%,
-    #6e4a29 75%,
-    #3d2612 100%
+    #8f6212 0%,
+    #d4af37 38%,
+    #e2be4e 55%,
+    #9f711b 82%,
+    #78500b 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.font-crest {
+  font-family: var(--font-cinzel), serif;
 }
 
 .border-gold-subtle {

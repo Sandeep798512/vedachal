@@ -58,13 +58,13 @@ export default function WaitlistPage() {
             <Sparkles className="h-3 w-3" />
             Gwalior Inaugural Registry
           </span>
-          <h1 className="mt-5 font-serif text-4xl font-light leading-tight sm:text-5xl">
+          <h1 className="mt-5 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-6xl">
             Gwalior, get ready.{" "}
-            <span className="font-display text-gold-gradient">
+            <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
               VIP ACCESS.
             </span>
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#4a453e] sm:text-base">
+          <p className="mt-5 font-serif text-lg leading-[1.45] text-black sm:text-[21px]">
             Our inaugural sanctuary in Gwalior opens shortly. Join the VIP
             Waitlist to unlock private pre-launch tastings, priority table
             allocations, and founding patron privileges.

@@ -86,14 +86,16 @@ export default function MenuPage() {
       <section className="border-b border-black/10 bg-transparent px-6 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
+            <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#9a6b16]">
               The Granth • Interactive Culinary Archive
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-light sm:text-6xl">
+            <h1 className="mt-3 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-7xl">
               Every Course{" "}
-              <span className="font-display text-gold-gradient">COUNTED.</span>
+              <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
+                COUNTED.
+              </span>
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4a453e] sm:text-base">
+            <p className="mt-4 max-w-2xl font-serif text-lg leading-[1.45] text-black sm:text-xl">
               Explore our 100% pure vegetarian repertoire — from Ayurvedic kansa
               thalis and single-estate hammered brass espresso to botanical
               molecular mocktails. Bookmark favourites to curate your table
@@ -199,13 +201,13 @@ export default function MenuPage() {
                   <span>{featuredDish.origin}</span>
                   <span>{featuredDish.code}</span>
                 </div>
-                <h2 className="mt-2 font-serif text-3xl font-light text-black sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl font-medium text-black sm:text-4xl">
                   {featuredDish.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#4a453e]">
+                <p className="mt-3 font-serif text-base leading-relaxed text-black sm:text-lg">
                   {featuredDish.story}
                 </p>
-                <p className="mt-3 text-xs italic text-[#6e4a29]">
+                <p className="mt-3 font-serif text-sm italic text-[#9a6b16]">
                   {featuredDish.tastingNote}
                 </p>
               </div>
@@ -319,14 +321,14 @@ export default function MenuPage() {
 
                     <div className="p-5">
                       <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-serif text-2xl font-normal text-black">
+                        <h3 className="font-serif text-2xl font-medium text-black">
                           {item.title}
                         </h3>
-                        <span className="shrink-0 font-display text-sm text-[#6e4a29]">
+                        <span className="shrink-0 font-display text-sm font-bold text-[#9a6b16]">
                           ₹{item.price}
                         </span>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#5c554c]">
+                      <p className="mt-2 font-serif text-base leading-snug text-black">
                         {item.tastingNote}
                       </p>
 

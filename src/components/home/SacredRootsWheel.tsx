@@ -40,10 +40,10 @@ export function SacredRootsWheel() {
           {/* Left: Foundré-style Curved Scroll-Driven Option Wheel (#6e4a29 espresso highlight) */}
           <div className="lg:col-span-6">
             <div className="mb-6 flex items-center justify-between">
-              <span className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
+              <span className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#9a6b16]">
                 I — Sacred Roots &amp; Admissions
               </span>
-              <span className="text-[11px] tracking-[0.2em] text-[#766e64]">
+              <span className="text-[11px] font-semibold tracking-[0.2em] text-black">
                 0{activeIndex + 1} / 0{SACRED_ROOTS.length}
               </span>
             </div>
@@ -51,7 +51,7 @@ export function SacredRootsWheel() {
             <div
               role="listbox"
               aria-label="Vedachal Signature Pillars"
-              className="relative flex flex-col gap-1.5 overflow-hidden border-l border-black/12 pl-4 sm:gap-2 sm:pl-8"
+              className="relative flex flex-col gap-1.5 overflow-hidden border-l border-black/15 pl-4 sm:gap-2 sm:pl-8"
             >
               {SACRED_ROOTS.map((item, idx) => {
                 const distance = idx - activeIndex;
@@ -70,22 +70,22 @@ export function SacredRootsWheel() {
                       isActive
                         ? "opacity-100"
                         : Math.abs(distance) <= 2
-                          ? "opacity-45 hover:opacity-80"
-                          : "opacity-25 hover:opacity-60"
+                          ? "opacity-65 hover:opacity-90"
+                          : "opacity-35 hover:opacity-75"
                     }`}
                   >
                     <span
                       className={`font-serif transition-all duration-300 ${
                         isActive
-                          ? "text-xl font-medium text-[#6e4a29] sm:text-3xl lg:text-4xl"
-                          : "text-base font-light text-black sm:text-xl lg:text-2xl"
+                          ? "text-gold-gradient text-2xl font-semibold sm:text-4xl lg:text-[42px]"
+                          : "text-lg font-normal text-black sm:text-2xl lg:text-[28px]"
                       }`}
                     >
                       {item.name}
                     </span>
                     <span
-                      className={`ml-3 shrink-0 text-[9px] tracking-[0.2em] uppercase transition sm:ml-4 sm:text-[10px] ${
-                        isActive ? "text-[#6e4a29]" : "text-[#8e857a]"
+                      className={`ml-3 shrink-0 text-[10px] font-semibold tracking-[0.2em] uppercase transition sm:ml-4 sm:text-[11px] ${
+                        isActive ? "text-[#9a6b16]" : "text-black/75"
                       }`}
                     >
                       {item.code}
@@ -98,11 +98,11 @@ export function SacredRootsWheel() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/menu"
-                className="btn-apple-glass rounded-full border border-black bg-black px-6 py-2.5 text-[11px] font-medium tracking-[0.22em] uppercase text-white transition hover:bg-[#6e4a29] hover:border-[#6e4a29]"
+                className="btn-apple-glass rounded-full border border-black bg-black px-6 py-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-white transition hover:bg-[#9f711b] hover:border-[#9f711b]"
               >
                 [ Explore Full Menu ]
               </Link>
-              <span className="text-xs text-[#766e64]">
+              <span className="font-serif text-base text-black">
                 Scroll or select to inspect each creation
               </span>
             </div>
@@ -135,16 +135,16 @@ export function SacredRootsWheel() {
                 </div>
 
                 <div className="px-2 pt-5 pb-2">
-                  <p className="text-[10px] tracking-[0.22em] uppercase text-[#6e4a29]">
+                  <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9a6b16]">
                     {activeItem.region}
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl font-normal text-black">
+                  <h3 className="mt-1 font-serif text-3xl font-medium text-black">
                     {activeItem.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4a453e]">
+                  <p className="mt-2 font-serif text-base leading-relaxed text-black">
                     {activeItem.summary}
                   </p>
-                  <div className="mt-4 border-t border-black/10 pt-3 text-xs italic text-[#6e4a29]">
+                  <div className="mt-4 border-t border-black/15 pt-3 font-serif text-sm italic text-[#9a6b16]">
                     {activeItem.pairing}
                   </div>
                 </div>

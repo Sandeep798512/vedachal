@@ -73,7 +73,7 @@ export function Footer() {
 
         {/* Giant Watermark Logo (Foundré signature) */}
         <div className="select-none py-10 text-center">
-          <div className="font-display text-[13vw] leading-none tracking-[0.16em] text-white/15 sm:text-[11vw]">
+          <div className="font-crest text-[13vw] leading-none tracking-[0.16em] text-white/15 sm:text-[11vw]">
             VEDACHAL<sup className="text-[3vw]">™</sup>
           </div>
         </div>

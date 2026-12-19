@@ -63,15 +63,17 @@ export default function FranchisePage() {
       {/* Hero */}
       <section className="border-b border-black/10 bg-transparent px-6 pb-16 sm:px-10">
         <div className="mx-auto max-w-[1440px]">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
+          <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#9a6b16]">
             Partnership &amp; Expansion • Franchisee Enquiry
           </p>
-          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-light leading-tight sm:text-6xl">
+          <h1 className="mt-3 max-w-4xl font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-7xl">
             Bring{" "}
-            <span className="font-display text-gold-gradient">VEDACHAL™</span>{" "}
+            <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
+              VEDACHAL™
+            </span>{" "}
             to Your City.
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4a453e] sm:text-base">
+          <p className="mt-5 max-w-2xl font-serif text-lg leading-[1.45] text-black sm:text-[21px]">
             We invite discerning hospitality groups, real-estate developers, and
             luxury F&amp;B entrepreneurs across Tier-1 and heritage Tier-2
             cities to establish Vedachal sanctuaries.
@@ -89,10 +91,10 @@ export default function FranchisePage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-[#f3e5d8] text-[#6e4a29]">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h2 className="mt-4 font-serif text-xl text-black">
+                  <h2 className="mt-4 font-serif text-2xl font-medium text-black">
                     {pillar.title}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-[#5c554c]">
+                  <p className="mt-2 font-serif text-base leading-snug text-black">
                     {pillar.desc}
                   </p>
                 </div>

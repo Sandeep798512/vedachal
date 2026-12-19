@@ -83,41 +83,42 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 my-10"
+            className="relative z-10 my-8"
           >
-            <h1 className="font-serif text-4xl font-light leading-[1.08] tracking-tight text-black sm:text-6xl xl:text-[68px]">
+            <h1 className="font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-7xl xl:text-[82px]">
               The{" "}
-              <span className="font-display font-bold tracking-wider text-gold-gradient">
+              <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
                 CUISINE
               </span>{" "}
               is not the point.
               <br />
               The{" "}
-              <span className="font-display font-bold tracking-wider text-gold-gradient">
+              <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
                 VEDAS
               </span>{" "}
               behind it are.
             </h1>
 
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-[#4a453e] sm:text-base">
+            <p className="mt-7 max-w-xl font-serif text-lg font-normal leading-[1.42] text-black sm:text-[22px]">
               Rooted in the wisdom of our Vedas, Puranas, and Upanishads.
-              Where hand-carved sandstone walls tell timeless stories, brass
-              vessels honor nourishment, and modern botanical alchemy meets
-              India&apos;s finest vegetarian heritage.
+              &ldquo;Good enough&rdquo; doesn&apos;t make the cut.
+            </p>
+            <p className="mt-3 max-w-xl font-serif text-lg font-normal leading-[1.42] text-black sm:text-[22px]">
+              And yes, where every wall tells a timeless story.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => openReservation("Main Dining Hall")}
-                className="rounded-full border border-black bg-black px-7 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-white transition hover:bg-[#6e4a29] hover:border-[#6e4a29]"
+                className="rounded-full border border-black bg-black px-7 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-white transition hover:bg-[#9f711b] hover:border-[#9f711b]"
               >
                 [ Reserve a Table ]
               </button>
               <button
                 type="button"
                 onClick={openWaitlist}
-                className="rounded-full border border-black/20 bg-white/90 px-7 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-black transition hover:border-[#6e4a29] hover:text-[#6e4a29]"
+                className="rounded-full border border-black/25 bg-white/95 px-7 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-black transition hover:border-[#9f711b] hover:text-[#9f711b]"
               >
                 Join VIP Waitlist
               </button>
@@ -125,7 +126,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Bottom micro meta */}
-          <div className="relative z-10 flex flex-wrap items-center gap-6 border-t border-black/10 pt-5 text-[11px] tracking-[0.22em] uppercase text-[#766e64]">
+          <div className="relative z-10 flex flex-wrap items-center gap-6 border-t border-black/15 pt-5 text-xs font-medium tracking-[0.22em] uppercase text-black">
             <span>Pure Vegetarian</span>
             <span>•</span>
             <span>Artisanal Brass Coffee</span>
@@ -182,20 +183,18 @@ export default function HomePage() {
                 {[0, 1, 2, 3].map((dup) => (
                   <span
                     key={dup}
-                    className={`font-display text-2xl tracking-[0.14em] sm:text-4xl lg:text-5xl ${band.textClass}`}
+                    className={`font-display text-3xl font-black tracking-[0.04em] sm:text-5xl lg:text-[54px] ${band.textClass}`}
                   >
                     {band.label}{" "}
-                    <span className="mx-3 text-[#6e4a29]/45 sm:mx-4">✦</span>
+                    <span className="mx-3 text-[#9f711b]/55 sm:mx-4">✦</span>
                   </span>
                 ))}
               </div>
               <div className="mt-3 flex items-center justify-between px-6 sm:px-10">
-                <span
-                  className={`text-[11px] tracking-[0.22em] uppercase ${band.subClass}`}
-                >
+                <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-black/80">
                   {band.sub}
                 </span>
-                <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-black transition group-hover:translate-x-1">
+                <span className="text-xs font-bold tracking-[0.2em] uppercase text-black transition group-hover:translate-x-1">
                   Enter →
                 </span>
               </div>
@@ -263,10 +262,10 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h3 className="font-serif text-2xl font-normal text-black">
+              <h3 className="font-serif text-3xl font-normal text-black">
                 The Six-Petal Sacred Lotus
               </h3>
-              <p className="mt-1 text-xs text-[#5c554c]">
+              <p className="mt-1.5 font-serif text-base text-black">
                 Representing the six Ayurvedic Rasas balanced on every Vedachal
                 kansa plate.
               </p>
@@ -295,14 +294,17 @@ export default function HomePage() {
               objectClassName="object-contain"
               unmuteLabel="Unmute Reel"
               overlayCaption={
-                <p className="font-serif text-2xl font-light text-white">
-                  Every <span className="font-display text-[#f3e5d8]">WALL</span>{" "}
+                <p className="font-serif text-3xl font-normal leading-tight text-white">
+                  Every{" "}
+                  <span className="font-display font-black text-[#e5be58]">
+                    WALL
+                  </span>{" "}
                   holds a scripture.
                 </p>
               }
             />
 
-            <p className="mt-4 text-xs leading-relaxed text-[#4a453e]">
+            <p className="mt-4 font-serif text-base leading-relaxed text-black">
               From Maa Annapurna welcoming guests at the threshold to scenes
               inspired by the Upanishads, Vedachal&apos;s sandstone reliefs turn
               every meal into a living gallery.

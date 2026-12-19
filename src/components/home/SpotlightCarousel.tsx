@@ -130,12 +130,14 @@ export function SpotlightCarousel() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
+            <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#9a6b16]">
               V — Culinary Spotlight
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-light text-black sm:text-6xl">
+            <h2 className="mt-2 font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-black sm:text-7xl">
               INSIDE THE{" "}
-              <span className="font-display text-gold-gradient">SANCTUARY.</span>
+              <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
+                SANCTUARY.
+              </span>
             </h2>
           </div>
 
@@ -196,13 +198,13 @@ export function SpotlightCarousel() {
               </div>
 
               <div className="p-5">
-                <h3 className="font-serif text-xl font-normal text-black transition group-hover:text-[#6e4a29]">
+                <h3 className="font-serif text-2xl font-medium text-black transition group-hover:text-[#9a6b16]">
                   {card.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5c554c]">
+                <p className="mt-2 line-clamp-2 font-serif text-base leading-snug text-black">
                   {card.caption}
                 </p>
-                <span className="btn-apple-glass mt-4 inline-block rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-[10px] tracking-[0.22em] uppercase text-[#6e4a29]">
+                <span className="btn-apple-glass mt-4 inline-block rounded-full border border-black/20 bg-white px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-[#9a6b16]">
                   [ Read Study ]
                 </span>
               </div>

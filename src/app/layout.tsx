@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cinzel,
+  Cormorant_Garamond,
+  Montserrat,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { ClientProvidersShell } from "@/components/layout/ClientProvidersShell";
 import { Footer } from "@/components/layout/Footer";
@@ -10,22 +15,29 @@ import { VedachalProvider } from "@/context/VedachalContext";
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
   display: "swap",
 });
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -43,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${cinzel.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${montserrat.variable} ${cinzel.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-black">
         <VedachalProvider>

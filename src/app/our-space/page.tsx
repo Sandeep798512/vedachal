@@ -13,16 +13,16 @@ export default function OurSpacePage() {
       {/* Hero */}
       <section className="border-b border-black/10 bg-transparent px-6 py-14 sm:px-10 sm:py-20">
         <div className="mx-auto max-w-[1440px]">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#6e4a29]">
+          <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#9a6b16]">
             Our Space • Gwalior Flagship
           </p>
-          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-light leading-tight sm:text-6xl">
+          <h1 className="mt-3 max-w-4xl font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-7xl">
             Carved in Sandstone.{" "}
-            <span className="font-display text-gold-gradient">
+            <span className="font-display font-black tracking-[-0.03em] text-gold-gradient">
               LIT BY TRADITION.
             </span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4a453e] sm:text-base">
+          <p className="mt-5 max-w-2xl font-serif text-lg leading-[1.45] text-black sm:text-[21px]">
             From sunlit mornings at our copper espresso bar to candlelit evenings
             beneath carved Vedic bas-reliefs and the backlit onyx molecular
             lounge — every square foot of Vedachal Gwalior is designed as an
@@ -59,13 +59,13 @@ export default function OurSpacePage() {
               </div>
 
               <div className={`lg:col-span-6 ${reversed ? "lg:order-1" : ""}`}>
-                <p className="text-[11px] tracking-[0.24em] uppercase text-[#6e4a29]">
+                <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#9a6b16]">
                   {zone.subtitle}
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-light text-black sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl font-medium text-black sm:text-4xl">
                   {zone.title}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#4a453e] sm:text-base">
+                <p className="mt-4 font-serif text-base leading-relaxed text-black sm:text-lg">
                   {zone.description}
                 </p>
                 <div className="mt-5 inline-block rounded-full border border-black/12 bg-[#f3e5d8] px-4 py-1.5 text-xs text-[#6e4a29]">
