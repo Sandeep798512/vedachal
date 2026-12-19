@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { SacredRootsWheel } from "@/components/home/SacredRootsWheel";
 import { SpotlightCarousel } from "@/components/home/SpotlightCarousel";
+import { LazyAutoVideo } from "@/components/ui/LazyAutoVideo";
 import { useVedachal } from "@/context/VedachalContext";
 
 const VedachalMedallion3D = dynamic(
@@ -57,55 +57,7 @@ const MARQUEE_ROUTES = [
 ];
 
 export default function HomePage() {
-  const { openReservation, openWaitlist, pauseAudio } = useVedachal();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoMuted, setVideoMuted] = useState(true);
-  const [videoPlaying, setVideoPlaying] = useState(true);
-  const userPausedRef = useRef(false);
-
-  // Play video only when visible in viewport to save mobile CPU & bandwidth
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !userPausedRef.current) {
-          void vid.play().catch(() => {});
-          setVideoPlaying(true);
-        } else if (!entry.isIntersecting && !vid.paused) {
-          vid.pause();
-          setVideoPlaying(false);
-        }
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(vid);
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleVideoPlay = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      userPausedRef.current = false;
-      void vid.play();
-      setVideoPlaying(true);
-    } else {
-      userPausedRef.current = true;
-      vid.pause();
-      setVideoPlaying(false);
-    }
-  };
-
-  const toggleVideoMute = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.muted = !vid.muted;
-    setVideoMuted(vid.muted);
-    if (!vid.muted) {
-      pauseAudio();
-    }
-  };
+  const { openReservation, openWaitlist } = useVedachal();
 
   return (
     <div className="bg-[#070506] text-[#f4ece1]">
@@ -254,49 +206,14 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="relative my-6 overflow-hidden rounded-3xl border border-[#d4af37]/35 bg-black shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
-            <video
-              ref={videoRef}
+          <div className="relative my-6 shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
+            <LazyAutoVideo
               src="/videos/vedachal-story.mp4"
               poster="/images/gwalior-fort.jpg"
-              loop
-              muted={videoMuted}
-              playsInline
-              preload="metadata"
-              className="block aspect-video w-full bg-black object-contain"
+              aspectClassName="aspect-video"
+              objectClassName="object-contain"
+              unmuteLabel="Unmute Film"
             />
-            <div className="absolute bottom-4 right-4 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleVideoPlay}
-                aria-label={videoPlaying ? "Pause story film" : "Play story film"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/75 text-[#f1d98a] backdrop-blur-md transition hover:border-[#f1d98a]"
-              >
-                {videoPlaying ? (
-                  <Pause className="h-4 w-4" />
-                ) : (
-                  <Play className="h-4 w-4" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={toggleVideoMute}
-                aria-label={videoMuted ? "Unmute story film" : "Mute story film"}
-                className="flex items-center gap-2 rounded-full border border-[#d4af37]/50 bg-black/75 px-4 py-2 text-[11px] tracking-[0.18em] uppercase text-[#f1d98a] backdrop-blur-md transition hover:border-[#f1d98a]"
-              >
-                {videoMuted ? (
-                  <>
-                    <VolumeX className="h-3.5 w-3.5" />
-                    <span>Unmute Film</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="h-3.5 w-3.5" />
-                    <span>Sound On</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
@@ -355,30 +272,27 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Right: Sandstone Bas-Relief Poster Study */}
+        {/* Right: Sanctuary Walkthrough Reel (Fig n°1) */}
         <div className="relative flex items-center justify-center bg-[#120b0c] px-6 py-16 sm:px-12">
           <div className="w-full max-w-md rounded-3xl border border-[#d4af37]/30 bg-[#0b0607] p-6 shadow-2xl">
-            <div className="flex items-center justify-between text-[10px] tracking-[0.24em] uppercase text-[#987a36]">
+            <div className="mb-4 flex items-center justify-between text-[10px] tracking-[0.24em] uppercase text-[#987a36]">
               <span>Architectural Study</span>
               <span>Fig n°1</span>
             </div>
 
-            <div className="relative mt-4 aspect-[3/4] overflow-hidden rounded-2xl border border-[#d4af37]/20">
-              <Image
-                src="/images/wall-mural.jpg"
-                alt="Hand-carved sandstone Vedic wall mural"
-                fill
-                sizes="(max-width: 768px) 100vw, 448px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090506]/90 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
+            <LazyAutoVideo
+              src="/videos/vedachal-walkthrough.mp4"
+              poster="/images/wall-mural.jpg"
+              aspectClassName="aspect-[9/16] max-h-[560px]"
+              objectClassName="object-contain"
+              unmuteLabel="Unmute Reel"
+              overlayCaption={
                 <p className="font-serif text-2xl font-light text-[#f4ece1]">
                   Every <span className="font-display text-[#f1d98a]">WALL</span>{" "}
                   holds a scripture.
                 </p>
-              </div>
-            </div>
+              }
+            />
 
             <p className="mt-4 text-xs leading-relaxed text-[#b3a490]">
               From Maa Annapurna welcoming guests at the threshold to scenes
