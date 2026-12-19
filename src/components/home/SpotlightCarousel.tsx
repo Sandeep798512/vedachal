@@ -6,9 +6,14 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SPOTLIGHT_CARDS, type SpotlightCard } from "@/data/vedachalData";
 
+const LOOP_CARDS = [...SPOTLIGHT_CARDS, ...SPOTLIGHT_CARDS];
+
 export function SpotlightCarousel() {
   const railRef = useRef<HTMLDivElement | null>(null);
   const [selected, setSelected] = useState<SpotlightCard | null>(null);
+
+  const isPausedRef = useRef(false);
+  const resumeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!selected) return;
@@ -19,14 +24,106 @@ export function SpotlightCarousel() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected]);
 
+  // Continuous smooth right-to-left auto-scroll that stays 100% touch/swipe friendly
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
+
+    let rafId = 0;
+    let isVisible = true;
+    let lastTime = performance.now();
+    // Smooth luxury drift (~36px/sec)
+    const speedPxPerSec = 36;
+
+    const step = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!isPausedRef.current && !selected) {
+        const halfWidth = rail.scrollWidth / 2;
+        if (halfWidth > 0) {
+          rail.scrollLeft += speedPxPerSec * dt;
+          if (rail.scrollLeft >= halfWidth) {
+            rail.scrollLeft -= halfWidth;
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && rafId === 0) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(rail);
+
+    rafId = window.requestAnimationFrame(step);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current);
+    };
+  }, [selected]);
+
+  const pauseAutoScroll = () => {
+    if (resumeTimerRef.current) {
+      window.clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    }
+    isPausedRef.current = true;
+  };
+
+  const scheduleResume = (delayMs = 1200) => {
+    if (resumeTimerRef.current) {
+      window.clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = window.setTimeout(() => {
+      isPausedRef.current = false;
+    }, delayMs);
+  };
+
+  const handleManualScroll = () => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const halfWidth = rail.scrollWidth / 2;
+    if (halfWidth <= 0) return;
+    if (rail.scrollLeft >= halfWidth) {
+      rail.scrollLeft -= halfWidth;
+    }
+  };
+
   const scrollRail = (direction: "prev" | "next") => {
     const rail = railRef.current;
     if (!rail) return;
+    pauseAutoScroll();
+    const halfWidth = rail.scrollWidth / 2;
     const step = 360;
+    if (direction === "prev" && rail.scrollLeft < step && halfWidth > 0) {
+      rail.scrollLeft += halfWidth;
+    }
     rail.scrollBy({
       left: direction === "next" ? step : -step,
       behavior: "smooth",
     });
+    scheduleResume(1800);
   };
 
   return (
@@ -39,7 +136,8 @@ export function SpotlightCarousel() {
               V — Culinary Spotlight
             </p>
             <h2 className="mt-2 font-serif text-4xl font-light text-[#f4ece1] sm:text-6xl">
-              INSIDE THE <span className="font-display text-gold-gradient">SANCTUARY.</span>
+              INSIDE THE{" "}
+              <span className="font-display text-gold-gradient">SANCTUARY.</span>
             </h2>
           </div>
 
@@ -63,17 +161,24 @@ export function SpotlightCarousel() {
           </div>
         </div>
 
-        {/* Horizontal Carousel */}
+        {/* Continuous Auto-Scrolling + Touch-Swipeable Horizontal Carousel */}
         <div
           ref={railRef}
-          className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none]"
+          onTouchStart={pauseAutoScroll}
+          onTouchEnd={() => scheduleResume(1400)}
+          onPointerDown={pauseAutoScroll}
+          onPointerUp={() => scheduleResume(1400)}
+          onMouseEnter={pauseAutoScroll}
+          onMouseLeave={() => scheduleResume(600)}
+          onScroll={handleManualScroll}
+          className="mt-12 flex touch-auto gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {SPOTLIGHT_CARDS.map((card) => (
+          {LOOP_CARDS.map((card, idx) => (
             <button
-              key={card.id}
+              key={`${card.id}-${idx}`}
               type="button"
               onClick={() => setSelected(card)}
-              className="group relative w-[290px] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#110b0d] text-left transition duration-300 hover:border-[#d4af37]/70 sm:w-[340px]"
+              className="group relative w-[290px] shrink-0 overflow-hidden rounded-3xl border border-[#d4af37]/25 bg-[#110b0d] text-left transition duration-300 hover:border-[#d4af37]/70 sm:w-[340px]"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
