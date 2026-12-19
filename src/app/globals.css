@@ -35,8 +35,8 @@ body {
 }
 
 ::selection {
-  background: rgba(110, 74, 41, 0.18);
-  color: #000000;
+  background: #1f5fd6;
+  color: #ffffff;
 }
 
 /* Foundré-inspired Warm Espresso & Bronze Editorial Accent */
@@ -60,8 +60,8 @@ body {
 .bg-royal-radial {
   background: radial-gradient(
     circle at 28% 25%,
-    rgba(243, 229, 216, 0.78) 0%,
-    rgba(250, 248, 245, 0.92) 52%,
+    rgba(243, 229, 216, 0.35) 0%,
+    rgba(255, 255, 255, 0.96) 50%,
     #ffffff 100%
   );
 }

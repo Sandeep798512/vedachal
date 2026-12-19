@@ -47,7 +47,7 @@ export function HeaderDock() {
     setMenuOpen(false);
   }, [pathname]);
 
-  const showFloatingDock = scrolled || pathname !== "/";
+  const showFloatingDock = scrolled;
 
   return (
     <>
@@ -71,7 +71,7 @@ export function HeaderDock() {
                   className={`rounded-full px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] transition xl:px-3.5 xl:text-[11px] xl:tracking-[0.18em] ${
                     active
                       ? "bg-black text-white shadow-sm"
-                      : "bg-white/75 text-black backdrop-blur-md hover:bg-black/10"
+                      : "text-black hover:text-[#6e4a29]"
                   }`}
                 >
                   {item.label}
