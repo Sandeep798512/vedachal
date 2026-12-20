@@ -2,6 +2,7 @@ export type MenuCategory =
   | "All"
   | "Vedic Starters"
   | "Royal Mains & Thalis"
+  | "International Fusion"
   | "Artisanal Coffee"
   | "Molecular Mocktails"
   | "Royal Mithai & Desserts";
@@ -300,6 +301,32 @@ export const MENU_ITEMS: MenuItem[] = [
       "Classic mithai textures reimagined in a delicate French-style almond tart shell finished with gold leaf.",
     dietary: ["Jain Option", "Sattvic"],
     image: "/images/artisan-dessert.jpg",
+  },
+  {
+    id: "kashmiri-nadru-mezzaluna",
+    code: "IF • 13",
+    title: "Kashmiri Nadru & Ricotta Mezzaluna",
+    origin: "Dal Lake to Milan • Fusion",
+    category: "International Fusion",
+    price: 890,
+    tastingNote: "Lotus Stem Confit • Saffron Beurre Blanc • Pine Nuts",
+    story:
+      "Hand-folded artisanal pasta marrying Kashmiri lotus stem and house-churned ricotta with delicate Pampore saffron emulsion.",
+    dietary: ["Signature", "Jain Option"],
+    image: "/images/signature-thali.jpg",
+  },
+  {
+    id: "kanyakumari-pepper-arancini",
+    code: "IF • 14",
+    title: "Kanyakumari Tellicherry Arancini",
+    origin: "Southern Coast • Fusion",
+    category: "International Fusion",
+    price: 760,
+    tastingNote: "Cracked Black Pepper • Curry Leaf Pesto • Aged Cheddar",
+    story:
+      "From Kashmir to Kanyakumari reimagined: crisp golden risotto spheres infused with Malabar black pepper and roasted coconut velvet.",
+    dietary: ["Signature"],
+    image: "/images/signature-thali.jpg",
   },
 ];
 

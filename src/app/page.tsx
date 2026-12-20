@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { FounderStorySection } from "@/components/home/FounderStorySection";
 import { SacredRootsWheel } from "@/components/home/SacredRootsWheel";
 import { SpotlightCarousel } from "@/components/home/SpotlightCarousel";
 import { LazyAutoVideo } from "@/components/ui/LazyAutoVideo";
@@ -100,11 +101,12 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-7 max-w-xl font-serif text-lg font-normal leading-[1.42] text-black sm:text-[22px]">
-              Rooted in the wisdom of our Vedas, Puranas, and Upanishads.
-              &ldquo;Good enough&rdquo; doesn&apos;t make the cut.
+              Iconic vegetarian flavours from Kashmir to Kanyakumari united
+              with international fusion cuisine, molecular drinks, and
+              traditional bronze utensils.
             </p>
             <p className="mt-3 max-w-xl font-serif text-lg font-normal leading-[1.42] text-black sm:text-[22px]">
-              And yes, where every wall tells a timeless story.
+              Rooted in Indian Heritage. Inspired by the Vedas.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -126,12 +128,12 @@ export default function HomePage() {
           </motion.div>
 
           {/* Bottom micro meta */}
-          <div className="relative z-10 flex flex-wrap items-center gap-6 border-t border-black/15 pt-5 text-xs font-medium tracking-[0.22em] uppercase text-black">
-            <span>Pure Vegetarian</span>
+          <div className="relative z-10 flex flex-wrap items-center gap-5 border-t border-black/15 pt-5 text-xs font-medium tracking-[0.2em] uppercase text-black">
+            <span>Kashmir to Kanyakumari</span>
             <span>•</span>
-            <span>Artisanal Brass Coffee</span>
+            <span>International Fusion</span>
             <span>•</span>
-            <span>Molecular Mocktails</span>
+            <span>Traditional Bronze Ware</span>
           </div>
         </div>
 
@@ -313,7 +315,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SECTION IV — GWALIOR HERITAGE & VIP LAUNCH SPOTLIGHT */}
+      {/* 5. SECTION IV — GWALIOR HERITAGE & THE VEDACHAL TIMES LAUNCH */}
       <section className="relative overflow-hidden py-24 text-white sm:py-32">
         <Image
           src="/images/gwalior-fort.jpg"
@@ -326,19 +328,21 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 px-6 sm:px-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#f3e5d8]">
-              IV — Gwalior, Get Ready
+            <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#e5be58]">
+              IV — The Vedachal Times • Breaking News
             </p>
             <h2 className="mt-3 font-serif text-4xl font-light leading-tight text-white sm:text-6xl">
-              An Inaugural Sanctuary{" "}
-              <span className="italic text-[#f3e5d8]">Coming Soon</span> to
-              Gwalior.
+              Gwalior, Be Ready —{" "}
+              <span className="italic text-[#f3e5d8]">
+                Something Extraordinary
+              </span>{" "}
+              is Coming.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-neutral-200 sm:text-base">
               Be among the first patrons to experience our carved dining
-              colonnade, copper coffee bar, and evening molecular theatre. Join
-              the VIP Waitlist for private pre-launch tastings or enquire for
-              luxury hospitality franchise partnerships.
+              colonnade, copper coffee bar, traditional bronze thalis, and
+              evening molecular theatre. Join the VIP Waitlist or explore
+              Vedachal &amp; SUFO franchise partnerships.
             </p>
           </div>
 
@@ -359,7 +363,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. SECTION V — CULINARY SPOTLIGHT CAROUSEL & LIGHTBOX */}
+      {/* 6. FOUNDER'S VISION — MR. SYAM SHUKLA (English / हिन्दी) */}
+      <FounderStorySection />
+
+      {/* 7. SECTION V — CULINARY SPOTLIGHT CAROUSEL & LIGHTBOX */}
       <SpotlightCarousel />
     </div>
   );

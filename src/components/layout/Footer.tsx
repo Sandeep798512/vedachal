@@ -14,15 +14,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-14 md:grid-cols-3">
           <div>
             <p className="text-[11px] tracking-[0.28em] uppercase text-[#d8c3ad]">
-              Inaugural Sanctuary
+              Vedachal &amp; SUFO • Inaugural Sanctuary
             </p>
             <h3 className="mt-3 font-serif text-2xl font-light text-white">
               Gwalior, Madhya Pradesh
             </h3>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-400">
-              A culinary journey inspired by the Vedas, Puranas &amp; Upanishads —
-              uniting sacred Indian dining, artisanal coffee, and molecular craft
-              mocktails.
+              Rooted in Indian Heritage. Inspired by the Vedas. Bringing
+              India&apos;s iconic dishes from Kashmir to Kanyakumari together
+              with international fusion cuisine and traditional bronze ware.
             </p>
           </div>
 
@@ -80,7 +80,10 @@ export function Footer() {
 
         {/* Bottom Copyright + Pill Links */}
         <div className="flex flex-col items-center justify-between gap-4 pt-4 text-xs text-neutral-400 sm:flex-row">
-          <p>© 2026 Vedachal™ — Premium Vegetarian Cuisine. All rights reserved.</p>
+          <p>
+            © 2026 Vedachal™ &amp; SUFO — Premium Vegetarian Cuisine. All rights
+            reserved.
+          </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/waitlist"

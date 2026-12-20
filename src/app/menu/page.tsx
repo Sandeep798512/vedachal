@@ -16,6 +16,7 @@ const CATEGORIES: MenuCategory[] = [
   "All",
   "Vedic Starters",
   "Royal Mains & Thalis",
+  "International Fusion",
   "Artisanal Coffee",
   "Molecular Mocktails",
   "Royal Mithai & Desserts",
@@ -96,10 +97,10 @@ export default function MenuPage() {
               </span>
             </h1>
             <p className="mt-4 max-w-2xl font-serif text-lg leading-[1.45] text-black sm:text-xl">
-              Explore our 100% pure vegetarian repertoire — from Ayurvedic kansa
-              thalis and single-estate hammered brass espresso to botanical
-              molecular mocktails. Bookmark favourites to curate your table
-              tasting list.
+              Bringing together India&apos;s iconic vegetarian dishes from
+              Kashmir to Kanyakumari alongside international fusion cuisine,
+              molecular drinks, and dining served in traditional bronze
+              utensils.
             </p>
           </div>
 

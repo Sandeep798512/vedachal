@@ -52,8 +52,23 @@ export default function WaitlistPage() {
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 sm:px-10 lg:grid-cols-12">
-        {/* Left Story */}
+        {/* Left Story + The Vedachal Times Press Card */}
         <div className="flex flex-col justify-center lg:col-span-5">
+          {/* Vintage Press Edition Block from Script 3 */}
+          <div className="mb-6 rounded-2xl border-2 border-black bg-[#f7f5f1] p-5 shadow-sm">
+            <div className="flex items-center justify-between border-b border-black/20 pb-2 text-[10px] font-bold tracking-[0.26em] uppercase text-black">
+              <span>The Vedachal Times</span>
+              <span className="text-[#9a6b16]">Special Gwalior Edition</span>
+            </div>
+            <p className="mt-3 font-display text-xs font-black tracking-[0.18em] uppercase text-[#9a6b16]">
+              Breaking News • Gwalior, Be Ready!
+            </p>
+            <p className="mt-1 font-serif text-lg font-medium text-black">
+              Something extraordinary is coming. Vedachal — Premium Vegetarian
+              Cuisine.
+            </p>
+          </div>
+
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-[#f3e5d8] px-4 py-1.5 text-[10px] tracking-[0.26em] uppercase text-[#6e4a29]">
             <Sparkles className="h-3 w-3" />
             Gwalior Inaugural Registry
