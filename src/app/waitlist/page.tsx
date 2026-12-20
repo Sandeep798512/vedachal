@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Crown, Sparkles } from "lucide-react";
+import { Check, Crown } from "lucide-react";
 import { useState } from "react";
 
 const TIERS = [
@@ -70,7 +70,7 @@ export default function WaitlistPage() {
           </div>
 
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-[#f3e5d8] px-4 py-1.5 text-[10px] tracking-[0.26em] uppercase text-[#6e4a29]">
-            <Sparkles className="h-3 w-3" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#6e4a29]" />
             Gwalior Inaugural Registry
           </span>
           <h1 className="mt-5 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.025em] text-black sm:text-6xl">

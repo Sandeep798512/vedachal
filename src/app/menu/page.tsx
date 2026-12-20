@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bookmark, Search, Sparkles, Trash2, X } from "lucide-react";
+import { Bookmark, Search, Trash2, X } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useVedachal } from "@/context/VedachalContext";
 import {
@@ -541,17 +541,16 @@ export default function MenuPage() {
               </div>
 
               <div className="space-y-2.5 border-t border-black/10 pt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShortlistOpen(false);
-                    openReservation("Main Dining Hall");
-                  }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-3 text-xs tracking-[0.2em] uppercase text-white transition hover:bg-[#6e4a29]"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  [ Reserve Table With Tasting ]
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShortlistOpen(false);
+                      openReservation("Main Dining Hall");
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-3 text-xs tracking-[0.2em] uppercase text-white transition hover:bg-[#6e4a29]"
+                  >
+                    [ Reserve Table With Tasting ]
+                  </button>
                 {shortlistedItems.length > 0 && (
                   <button
                     type="button"

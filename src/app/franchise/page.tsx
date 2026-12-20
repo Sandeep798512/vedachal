@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, CheckCircle2, Compass, Crown, ShieldCheck, Sparkles } from "lucide-react";
+import { Award, Building2, CheckCircle2, Compass, Crown, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 
 /* Exact franchise models from Gwalior_All_Shoot_Scripts.pdf (Page 7) */
@@ -30,7 +30,7 @@ const FORMATS = [
 
 const PILLARS = [
   {
-    icon: Sparkles,
+    icon: Award,
     title: "Proprietary Culinary & Molecular IP",
     desc: "Kashmir-to-Kanyakumari & international fusion recipes, traditional bronze ware protocols, and molecular beverage SOPs.",
   },

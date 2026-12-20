@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Sparkles, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useVedachal } from "@/context/VedachalContext";
 
@@ -355,7 +355,6 @@ export function ReservationModal() {
                         type="submit"
                         className="flex items-center gap-2 rounded-full bg-black px-7 py-3 text-xs font-medium tracking-[0.2em] uppercase text-white transition hover:bg-[#6e4a29]"
                       >
-                        <Sparkles className="h-3.5 w-3.5" />
                         [ Request Table ]
                       </button>
                     </div>

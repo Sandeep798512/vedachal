@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Bookmark,
   Calendar,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
@@ -301,7 +300,6 @@ export function HeaderDock() {
                   }}
                   className="flex items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-6 py-3.5 text-xs font-medium tracking-[0.2em] uppercase text-black transition hover:border-[#6e4a29] hover:text-[#6e4a29]"
                 >
-                  <Sparkles className="h-4 w-4 text-[#6e4a29]" />
                   Join VIP Waitlist
                 </button>
               </div>
