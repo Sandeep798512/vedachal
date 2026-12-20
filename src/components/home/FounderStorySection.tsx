@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 export function FounderStorySection() {
@@ -9,28 +10,43 @@ export function FounderStorySection() {
     <section className="relative border-b border-black/10 bg-transparent py-20 sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         <div className="mx-auto max-w-4xl rounded-3xl border border-black/12 bg-[#f7f5f1]/92 p-7 shadow-[0_24px_70px_rgba(0,0,0,0.06)] backdrop-blur-sm sm:p-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#9a6b16]">
-                Founder&apos;s Vision • Mr. Syam Shukla
-              </p>
-              <h2 className="mt-1.5 font-serif text-3xl font-medium text-black sm:text-5xl">
-                {lang === "en" ? (
-                  <>
-                    Rooted in{" "}
-                    <span className="font-display font-black tracking-[-0.02em] text-gold-gradient">
-                      HERITAGE.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    भारतीय विरासत,{" "}
-                    <span className="font-display font-bold text-gold-gradient">
-                      वेदों से प्रेरित।
-                    </span>
-                  </>
-                )}
-              </h2>
+          <div className="flex flex-wrap items-center justify-between gap-5 border-b border-black/10 pb-6">
+            <div className="flex items-center gap-4 sm:gap-6">
+              {/* Editorial Circular Founder Portrait Placeholder */}
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#d4af37]/75 bg-white p-0.5 shadow-[0_10px_30px_rgba(154,107,22,0.18)] sm:h-24 sm:w-24">
+                <div className="relative h-full w-full overflow-hidden rounded-full">
+                  <Image
+                    src="/images/founder-placeholder.jpg"
+                    alt="Mr. Syam Shukla — Founder, Vedachal & SUFO"
+                    fill
+                    sizes="96px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#9a6b16]">
+                  Founder&apos;s Vision • Mr. Syam Shukla
+                </p>
+                <h2 className="mt-1.5 font-serif text-3xl font-medium text-black sm:text-5xl">
+                  {lang === "en" ? (
+                    <>
+                      Rooted in{" "}
+                      <span className="font-display font-black tracking-[-0.02em] text-gold-gradient">
+                        HERITAGE.
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      भारतीय विरासत,{" "}
+                      <span className="font-display font-bold text-gold-gradient">
+                        वेदों से प्रेरित।
+                      </span>
+                    </>
+                  )}
+                </h2>
+              </div>
             </div>
 
             {/* English / Hindi Toggle */}
